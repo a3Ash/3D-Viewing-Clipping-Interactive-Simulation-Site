@@ -174,13 +174,28 @@
       time: "~8 min",
       title: "Final Exam Simulator & 6-Bit Code Speed Drill",
       speech:
-        "Time to prove you're 100 percent ready for tomorrow's exam! Work through all 17 curated test questions below — read the explanation whenever you miss one — and then hit a 5-in-a-row streak on the infinite 6-bit Cohen-Sutherland code drill. Once you clear this part, you own Chapter 8!",
+        "Time to prove you're 100 percent ready for tomorrow's exam! Work through all 17 curated test questions below — read the explanation whenever you miss one — and then hit a 5-in-a-row streak on the infinite 6-bit Cohen-Sutherland code drill. Afterwards, advance to Lecture 9 for your one-page Final Formula and Algorithm Review!",
       goals: [
         "Score 15/17 or higher on the Chapter 8 Practice Exam",
         "Hit a 5-streak on the Infinite 6-Bit Region Code Drill",
-        "Walk into tomorrow's test with total visual intuition",
+        "Review every missed explanation before the final cram sheet",
       ],
       tryPrompt: "Start with Question 1 below — aim for a 5-streak on the 6-bit numerical drill afterwards!",
+      checkpoint: null,
+    },
+    {
+      id: "sec-review",
+      num: 9,
+      time: "~5 min",
+      title: "Final Formula & Algorithm Review (Night-Before Cram Sheet)",
+      speech:
+        "Congratulations on making it through all of Chapter 8! This final page puts every single formula, matrix, all seven step-by-step exam algorithms, and the top ten classic exam traps together on one clean review sheet. Spend five minutes scanning it tonight and five minutes tomorrow morning — you can even hit Print to save it as a PDF. You are completely ready for this test!",
+      goals: [
+        "Verify every Chapter 8 equation and 4×4 matrix in the Master Formula Vault",
+        "Trace all 7 mechanical exam algorithms from memory",
+        "Check the Top 10 Classic Exam Traps so you never lose easy marks",
+      ],
+      tryPrompt: "Use '🖨 Print Review' at the top right if you want a clean PDF cram sheet for right before the test!",
       checkpoint: null,
     },
   ];

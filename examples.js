@@ -713,35 +713,31 @@
     const Jq = [0, 0, 1];
     const Ip = [0.5, -s3 / 2, 0]; // N x Jq
 
-    // Unit cube vertices A..H
+    // Exact textbook unit cube vertices A..H from Schaum's Prob. 8.2 (pp. 162-163):
+    // Bottom face (z=0): A(0,0,0), B(1,0,0), C(1,1,0), D(0,1,0)
+    // Top face (z=1):    F(0,0,1), G(1,0,1), H(1,1,1), E(0,1,1)
     const cubeVerts = [
       { name: "A", p: [0, 0, 0] },
       { name: "B", p: [1, 0, 0] },
       { name: "C", p: [1, 1, 0] },
       { name: "D", p: [0, 1, 0] },
-      { name: "E", p: [0, 0, 1] },
-      { name: "F", p: [1, 0, 1] },
-      { name: "G", p: [1, 1, 1] },
-      { name: "H", p: [0, 1, 1] },
+      { name: "E", p: [0, 1, 1] },
+      { name: "F", p: [0, 0, 1] },
+      { name: "G", p: [1, 0, 1] },
+      { name: "H", p: [1, 1, 1] },
     ];
     const cubeEdges = [
-      [0, 1], [1, 2], [2, 3], [3, 0],
-      [4, 5], [5, 6], [6, 7], [7, 4],
-      [0, 4], [1, 5], [2, 6], [3, 7],
+      [0, 1], [1, 2], [2, 3], [3, 0], // bottom A-B-C-D
+      [5, 6], [6, 7], [7, 4], [4, 5], // top F-G-H-E
+      [0, 5], [1, 6], [2, 7], [3, 4], // verticals A-F, B-G, C-H, D-E
     ];
 
     let selectedIdx = 0; // Highlighted vertex A..H
-    let copDist = 2.0;   // Distance of C from view plane along +N (exact textbook: C=(2, 1+1/√3, 1/2)? Let's place C cleanly along +N from R0!)
+    let copDist = 2.0;   // Book default copDist = 2.0 gives exact C = (2, 1 + √3, 1/2)!
 
-    // Compute exact COP C matching Prob 8.2:
-    // Let's verify: In Prob 8.2, C'(0,0) and H'(0,1) lie right ON the view plane (since C(1,1,0)=R0 and H(1,1,1)=R0+K!).
-    // Wait: vertex C in unit cube is (1,1,0)=R0 and G(1,1,1) is on the view plane!
-    // Check Prob 8.2 p.162: C'(1,1,0) -> (0,0)v and H'=(0,1)v! (In Schaum's cube ordering, C=(1,1,0) and G/H=(1,1,1)).
-    // Let's compute C(a,b,c) from exact textbook p.162-163:
-    // With C at (1 + copDist*N_x, 1 + copDist*N_y, 0.5):
     function getProjection() {
-      // Exact COP along N from (1,1,0.5) so rays pierce view plane cleanly
-      const C = [1 + copDist * N[0], 1 + copDist * N[1], 0.5];
+      // Exact Schaum's Prob. 8.2 COP at copDist = 2.0: C = (1 + 0.5*d, 1 + (√3/2)*d, 0.5) => (2, 1 + √3, 0.5)!
+      const C = [1 + 0.5 * copDist, 1 + (s3 / 2) * copDist, 0.5];
 
       // Intersect ray C -> P with view plane (X - R0) . N = 0
       const projPoint = (P) => {
@@ -870,10 +866,10 @@
         ctx.stroke();
         ctx.setLineDash([]);
       };
-      // Edges along X (C->D, G->H, B->A, F->E) converge to VP1
-      [2, 6, 1, 5].forEach((i) => drawConv(i, pVP1, "rgba(167,139,250,0.45)"));
-      // Edges along Y (C->B, G->F, D->A, H->E) converge to VP2
-      [2, 6, 3, 7].forEach((i) => drawConv(i, pVP2, "rgba(251,113,133,0.45)"));
+      // Edges along X (C->D, H->E, B->A, G->F) converge to VP1(-2, 0.5)
+      [2, 7, 1, 6].forEach((i) => drawConv(i, pVP1, "rgba(167,139,250,0.45)"));
+      // Edges along Y (C->B, H->G, D->A, E->F) converge to VP2(+2, 0.5)
+      [2, 7, 3, 4].forEach((i) => drawConv(i, pVP2, "rgba(251,113,133,0.45)"));
 
       // Projected 2D Cube edges
       for (const [i, j] of cubeEdges) {

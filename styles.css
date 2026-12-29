@@ -83,6 +83,8 @@ body {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* ---------- Sidebar ---------- */
@@ -456,6 +458,147 @@ body {
 .callout-exam .callout-title { color: var(--amber); }
 .callout-trap .callout-title { color: var(--coral); }
 
+.recipe-box {
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 16px 0 22px;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-left: 4px solid var(--accent);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), transparent 55%), var(--bg-card);
+  box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.recipe-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.recipe-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+.recipe-steps li {
+  margin-bottom: 5px;
+}
+
+.recipe-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.mini-ex {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  border-left: 3px solid var(--emerald);
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.09), transparent 60%), var(--bg-subtle);
+  font-size: 0.855rem;
+  line-height: 1.58;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.mini-ex-title {
+  font-size: 0.78rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--emerald);
+  margin-bottom: 6px;
+}
+
+.mini-ex-steps {
+  margin: 6px 0 0;
+  padding-left: 19px;
+  min-width: 0;
+}
+
+.mini-ex-steps li {
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.mini-ex-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.exam-lines {
+  margin: 4px 0 2px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.845rem;
+  line-height: 1.68;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: break-word;
+}
+
+.exam-lines .eq-row {
+  margin: 2px 0;
+  min-width: 0;
+}
+
+.exam-tbl-wrap {
+  margin: 6px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.mini-ex table.exam-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.82rem;
+  background: var(--bg-card);
+  border: none;
+}
+
+.mini-ex table.exam-tbl th,
+.mini-ex table.exam-tbl td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.mini-ex table.exam-tbl th {
+  background: var(--bg-subtle);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mini-ex table.exam-tbl tr:last-child td {
+  border-bottom: none;
+}
+
+.mini-ex-ans {
+  margin-top: 9px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(52, 211, 153, 0.13);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  font-weight: 600;
+}
+
 .callout p:last-child, .callout ul:last-child {
   margin-bottom: 0;
 }
@@ -467,6 +610,13 @@ body {
   border-radius: var(--radius);
   padding: 18px 20px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.grid-2 > *, .grid-3 > *, .sol-grid > *, .formula-grid > *, .lab-body > * {
+  min-width: 0;
 }
 
 .grid-2 {
@@ -677,6 +827,21 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.formula-footer {
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.formula-footer .mini-ex {
+  margin-top: 0;
 }
 
 .origin-box {
@@ -691,13 +856,19 @@ body {
   color: var(--accent);
 }
 
+.var-table-wrap {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
 .var-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.83rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
+  border: none;
 }
 
 .var-table th {
@@ -716,7 +887,8 @@ body {
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--amber);
-  white-space: nowrap;
+  white-space: normal;
+  min-width: 84px;
 }
 
 .var-table tr:last-child td {
@@ -1050,6 +1222,10 @@ input[type="range"] {
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 0.82rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: break-word;
 }
 
 .readout-mono {
@@ -1147,11 +1323,12 @@ input[type="range"] {
   border-radius: 10px;
   padding: 14px 16px;
   margin: 12px 0;
+  max-width: 100%;
   overflow-x: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: 8px;
   font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
   font-size: 1.08rem;
@@ -1164,7 +1341,8 @@ input[type="range"] {
   color: var(--text-bright);
   font-size: 1.04em;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .m i, .math-inline i, .math-block i, .mat i {
@@ -1238,6 +1416,7 @@ input[type="range"] {
 /* ---------- Tables ---------- */
 .table-wrap {
   overflow-x: auto;
+  max-width: 100%;
   margin: 14px 0;
   border-radius: var(--radius);
   border: 1px solid var(--border);
