@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chapter 8 Visual Masterclass — 3D Viewing &amp; Clipping (Exam Prep)</title>
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
 
@@ -3407,12 +3407,70 @@
                 <td><span class="m"><i>R</i><sub>0</sub>(<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>, <i>z</i><sub>0</sub>)</span> is the view-plane origin; <span class="m">(<i>p</i>, <i>q</i>)<sub><i>v</i></sub></span> locates window corners <span class="m"><i>L</i>, <i>R</i></span>.</td>
               </tr>
               <tr>
-                <td><strong>WCS → VCS Matrix</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Ex. 1 &amp; Prob. 8.3)</span></td>
+                <td><strong>WCS → VCS Matrices</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Ex. 1 &amp; Prob. 8.3)</span></td>
                 <td>
-                  <span class="m"><i>T</i><sub>RL</sub> = diag(1, 1, −1, 1)</span><br>
-                  <span class="m"><i>T</i><sub>wv</sub> = <i>T</i><sub>RL</sub> · <i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub> · <i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub> · <i>T</i><sub>−<i>R</i><sub>0</sub></sub> = <i>R</i><sub>view</sub> · <i>T</i><sub>−<i>R</i><sub>0</sub></sub></span>
+                  <div style="margin-bottom:4px;"><span class="m"><i>T</i><sub>wv</sub> = <i>T</i><sub>RL</sub> · <i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub> · <i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub> · <i>T</i><sub>−<i>R</i><sub>0</sub></sub></span></div>
+                  <div class="mat-row">
+                    <span class="mat-item"><i>T</i><sub>RL</sub> =
+                      <span class="mat mat-sm">
+                        <span>1</span><span>0</span><span>0</span><span>0</span>
+                        <span>0</span><span>1</span><span>0</span><span>0</span>
+                        <span>0</span><span>0</span><span class="hi">−1</span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                    <span class="mat-item"><i>T</i><sub>wv</sub> =
+                      <span class="mat mat-sm">
+                        <span><i>a</i><sub><i>p</i></sub></span><span><i>b</i><sub><i>p</i></sub></span><span><i>c</i><sub><i>p</i></sub></span><span class="hi">−<span class="vec">I</span><sub><i>p</i></sub>·<i>R</i><sub>0</sub></span>
+                        <span><i>a</i><sub><i>q</i></sub></span><span><i>b</i><sub><i>q</i></sub></span><span><i>c</i><sub><i>q</i></sub></span><span class="hi">−<span class="vec">J</span><sub><i>q</i></sub>·<i>R</i><sub>0</sub></span>
+                        <span><i>n</i><sub>1</sub></span><span><i>n</i><sub>2</sub></span><span><i>n</i><sub>3</sub></span><span class="hi">−<span class="vec">N</span>·<i>R</i><sub>0</sub></span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                  </div>
                 </td>
-                <td>Shortcut: top 3 rows of <span class="m"><i>R</i><sub>view</sub></span> are literally <span class="m">[<span class="vec">I</span><sub><i>p</i></sub>; <span class="vec">J</span><sub><i>q</i></sub>; <span class="vec">N</span>]</span>! Col 4 of <span class="m"><i>T</i><sub>wv</sub></span> is <span class="m">[−<span class="vec">I</span><sub><i>p</i></sub>·<i>R</i><sub>0</sub>, −<span class="vec">J</span><sub><i>q</i></sub>·<i>R</i><sub>0</sub>, −<span class="vec">N</span>·<i>R</i><sub>0</sub>, 1]<sup>T</sup></span>.</td>
+                <td>Top 3 rows of <span class="m"><i>R</i><sub>view</sub> = <i>T</i><sub>RL</sub>·<i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub>·<i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub></span> are literally <span class="m">[<span class="vec">I</span><sub><i>p</i></sub>; <span class="vec">J</span><sub><i>q</i></sub>; <span class="vec">N</span>]</span>!</td>
+              </tr>
+              <tr>
+                <td><strong>Core 4×4 Building Matrices</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Steps 1–3 of Probs. 8.3, 8.5, 8.6)</span></td>
+                <td>
+                  <div class="mat-row">
+                    <span class="mat-item"><i>T</i><sub>−<i>P</i></sub> =
+                      <span class="mat mat-sm">
+                        <span>1</span><span>0</span><span>0</span><span class="hi">−<i>x</i><sub>0</sub></span>
+                        <span>0</span><span>1</span><span>0</span><span class="hi">−<i>y</i><sub>0</sub></span>
+                        <span>0</span><span>0</span><span>1</span><span class="hi">−<i>z</i><sub>0</sub></span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                    <span class="mat-item"><i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub> =
+                      <span class="mat mat-sm">
+                        <span class="hi">cos<i>θ</i></span><span class="hi">−sin<i>θ</i></span><span>0</span><span>0</span>
+                        <span class="hi">sin<i>θ</i></span><span class="hi">cos<i>θ</i></span><span>0</span><span>0</span>
+                        <span>0</span><span>0</span><span>1</span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="mat-row">
+                    <span class="mat-item"><i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub> =
+                      <span class="mat mat-sm">
+                        <span class="hi"><i>λ</i></span><span>0</span><span class="hi"><i>n</i><sub>1</sub></span><span>0</span>
+                        <span>0</span><span>1</span><span>0</span><span>0</span>
+                        <span class="hi">−<i>n</i><sub>1</sub></span><span>0</span><span class="hi"><i>λ</i></span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                      ·
+                      <span class="mat mat-sm">
+                        <span>1</span><span>0</span><span>0</span><span>0</span>
+                        <span>0</span><span class="hi">−<i>n</i><sub>3</sub>/<i>λ</i></span><span class="hi"><i>n</i><sub>2</sub>/<i>λ</i></span><span>0</span>
+                        <span>0</span><span class="hi">−<i>n</i><sub>2</sub>/<i>λ</i></span><span class="hi">−<i>n</i><sub>3</sub>/<i>λ</i></span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                  </div>
+                </td>
+                <td><span class="m"><i>λ</i> = √(<i>n</i><sub>2</sub><sup>2</sup> + <i>n</i><sub>3</sub><sup>2</sup>)</span>. Use <span class="m"><i>P</i> = <i>R</i><sub>0</sub></span> for <span class="m"><i>T</i><sub>wv</sub> / <i>N</i><sub>par</sub></span>, and <span class="m"><i>P</i> = <i>C</i></span> for <span class="m"><i>N</i><sub>per</sub></span>.</td>
               </tr>
               <tr>
                 <td><strong>View Volume Dimensions &amp; Planes</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Probs. 8.4 &amp; 8.11)</span></td>
@@ -3427,18 +3485,59 @@
               <tr>
                 <td><strong>Parallel Normalization <span class="m"><i>N</i><sub>par</sub></span></strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Prob. 8.5)</span></td>
                 <td>
-                  <span class="m"><i>N</i><sub>par</sub> = <i>S</i>(1/<i>w</i>, 1/<i>h</i>, 1/<i>d</i>) · <i>T</i><sub>−<i>L</i>′<sub><i>f</i></sub></sub> · <i>Sh</i><sub><span class="vec">V</span>′</sub> · <i>T</i><sub>RL</sub> · <i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub> · <i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub> · <i>T</i><sub>−<i>R</i><sub>0</sub></sub></span><br>
-                  Shear col 3: <span class="m">[−<i>v</i>′<sub><i>x</i></sub>/<i>v</i>′<sub><i>z</i></sub>, &nbsp;−<i>v</i>′<sub><i>y</i></sub>/<i>v</i>′<sub><i>z</i></sub>, &nbsp;1, &nbsp;0]<sup>T</sup></span>, &nbsp;<span class="m"><i>L</i>′<sub><i>f</i></sub> = (<i>p</i><sub>min</sub>, <i>q</i><sub>min</sub>, <i>f</i>)</span>
+                  <div style="margin-bottom:4px;"><span class="m"><i>N</i><sub>par</sub> = <i>S</i> · <i>T</i><sub>−<i>L</i>′<sub><i>f</i></sub></sub> · <i>Sh</i> · <i>T</i><sub>RL</sub> · <i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub> · <i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub> · <i>T</i><sub>−<i>R</i><sub>0</sub></sub></span></div>
+                  <div class="mat-row">
+                    <span class="mat-item"><i>Sh</i> =
+                      <span class="mat mat-sm">
+                        <span>1</span><span>0</span><span class="hi">−<i>v</i>′<sub><i>x</i></sub>/<i>v</i>′<sub><i>z</i></sub></span><span>0</span>
+                        <span>0</span><span>1</span><span class="hi">−<i>v</i>′<sub><i>y</i></sub>/<i>v</i>′<sub><i>z</i></sub></span><span>0</span>
+                        <span>0</span><span>0</span><span>1</span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                    <span class="mat-item"><i>T</i><sub>−<i>L</i>′<sub><i>f</i></sub></sub> =
+                      <span class="mat mat-sm">
+                        <span>1</span><span>0</span><span>0</span><span class="hi">−<i>p</i><sub>min</sub></span>
+                        <span>0</span><span>1</span><span>0</span><span class="hi">−<i>q</i><sub>min</sub></span>
+                        <span>0</span><span>0</span><span>1</span><span class="hi">−<i>f</i></span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                    <span class="mat-item"><i>S</i> =
+                      <span class="mat mat-sm">
+                        <span class="hi">1/<i>w</i></span><span>0</span><span>0</span><span>0</span>
+                        <span>0</span><span class="hi">1/<i>h</i></span><span>0</span><span>0</span>
+                        <span>0</span><span>0</span><span class="hi">1/<i>d</i></span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                  </div>
                 </td>
                 <td>Maps to unit cube <span class="m">0 ≤ <i>x</i>, <i>y</i>, <i>z</i> ≤ 1</span>. Screen plane lands at <span class="m"><i>z</i> = −<i>f</i>/(<i>b</i>−<i>f</i>)</span>.</td>
               </tr>
               <tr>
                 <td><strong>Perspective Normalization <span class="m"><i>N</i><sub>per</sub></span></strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Prob. 8.6)</span></td>
                 <td>
-                  <span class="m"><i>N</i><sub>per</sub> = <i>S</i><sub><i>s</i><sub><i>x</i></sub>,<i>s</i><sub><i>y</i></sub>,<i>s</i><sub><i>z</i></sub></sub> · <i>Sh</i><sub>(<i>CC</i><sub><i>W</i></sub>)′</sub> · <i>T</i><sub>RL</sub> · <i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub> · <i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub> · <i>T</i><sub>−<i>C</i></sub></span><br>
-                  Shear col 3: <span class="m">[−<i>c</i>′<sub><i>x</i></sub>/<i>c</i>′<sub><i>z</i></sub>, &nbsp;−<i>c</i>′<sub><i>y</i></sub>/<i>c</i>′<sub><i>z</i></sub>, &nbsp;1, &nbsp;0]<sup>T</sup></span><br>
-                  <span class="m"><i>s</i><sub><i>x</i></sub> = 2<i>c</i>′<sub><i>z</i></sub> / [<i>w</i>(<i>c</i>′<sub><i>z</i></sub>+<i>b</i>)]</span>, &nbsp;<span class="m"><i>s</i><sub><i>y</i></sub> = 2<i>c</i>′<sub><i>z</i></sub> / [<i>h</i>(<i>c</i>′<sub><i>z</i></sub>+<i>b</i>)]</span>, &nbsp;<span class="m"><i>s</i><sub><i>z</i></sub> = 1 / (<i>c</i>′<sub><i>z</i></sub>+<i>b</i>)</span><br>
-                  <span class="m"><i>z</i><sub><i>f</i></sub> = (<i>c</i>′<sub><i>z</i></sub> + <i>f</i>) / (<i>c</i>′<sub><i>z</i></sub> + <i>b</i>)</span>, &nbsp; Screen plane: <span class="m"><i>d</i> = <i>c</i>′<sub><i>z</i></sub> / (<i>c</i>′<sub><i>z</i></sub> + <i>b</i>)</span>
+                  <div style="margin-bottom:4px;"><span class="m"><i>N</i><sub>per</sub> = <i>S</i> · <i>Sh</i> · <i>T</i><sub>RL</sub> · <i>R</i><sub><i>θ</i>,<span class="vec">K</span></sub> · <i>A</i><sub><span class="vec">N</span>,−<span class="vec">K</span></sub> · <i>T</i><sub>−<i>C</i></sub></span></div>
+                  <div class="mat-row">
+                    <span class="mat-item"><i>Sh</i> =
+                      <span class="mat mat-sm">
+                        <span>1</span><span>0</span><span class="hi">−<i>c</i>′<sub><i>x</i></sub>/<i>c</i>′<sub><i>z</i></sub></span><span>0</span>
+                        <span>0</span><span>1</span><span class="hi">−<i>c</i>′<sub><i>y</i></sub>/<i>c</i>′<sub><i>z</i></sub></span><span>0</span>
+                        <span>0</span><span>0</span><span>1</span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                    <span class="mat-item"><i>S</i> =
+                      <span class="mat mat-sm">
+                        <span class="hi"><span class="frac"><span class="num">2<i>c</i>′<sub><i>z</i></sub></span><span class="den"><i>w</i>(<i>c</i>′<sub><i>z</i></sub>+<i>b</i>)</span></span></span><span>0</span><span>0</span><span>0</span>
+                        <span>0</span><span class="hi"><span class="frac"><span class="num">2<i>c</i>′<sub><i>z</i></sub></span><span class="den"><i>h</i>(<i>c</i>′<sub><i>z</i></sub>+<i>b</i>)</span></span></span><span>0</span><span>0</span>
+                        <span>0</span><span>0</span><span class="hi"><span class="frac"><span class="num">1</span><span class="den"><i>c</i>′<sub><i>z</i></sub>+<i>b</i></span></span></span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                  </div>
+                  <div style="margin-top:4px;"><span class="m"><i>z</i><sub><i>f</i></sub> = (<i>c</i>′<sub><i>z</i></sub> + <i>f</i>) / (<i>c</i>′<sub><i>z</i></sub> + <i>b</i>)</span>, &nbsp; Screen plane: <span class="m"><i>d</i> = <i>c</i>′<sub><i>z</i></sub> / (<i>c</i>′<sub><i>z</i></sub> + <i>b</i>)</span></div>
                 </td>
                 <td>Starts with <strong><span class="m"><i>T</i><sub>−<i>C</i></sub></span></strong> (eye at origin!). Maps to frustum <span class="m">−<i>z</i> ≤ <i>x</i>, <i>y</i> ≤ <i>z</i></span>, <span class="m"><i>z</i><sub><i>f</i></sub> ≤ <i>z</i> ≤ 1</span>.</td>
               </tr>
@@ -3469,9 +3568,26 @@
                 <td><span class="m"><i>p</i><sub><i>k</i></sub> &lt; 0 ⇒ <i>u</i><sub>1</sub> = max(<i>u</i><sub>1</sub>, <i>q</i><sub><i>k</i></sub>/<i>p</i><sub><i>k</i></sub>)</span>;<br><span class="m"><i>p</i><sub><i>k</i></sub> &gt; 0 ⇒ <i>u</i><sub>2</sub> = min(<i>u</i><sub>2</sub>, <i>q</i><sub><i>k</i></sub>/<i>p</i><sub><i>k</i></sub>)</span>;<br>Reject if <span class="m"><i>u</i><sub>1</sub> &gt; <i>u</i><sub>2</sub></span> (or <span class="m"><i>p</i><sub><i>k</i></sub>=0, <i>q</i><sub><i>k</i></sub>&lt;0</span>).</td>
               </tr>
               <tr>
-                <td><strong>Projection &amp; Complete Chain <span class="m"><i>VT</i></span></strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Sec. 8.3 &amp; 8.4)</span></td>
+                <td><strong>Projection Matrices &amp; Complete Chain <span class="m"><i>VT</i></span></strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Sec. 8.3 &amp; 8.4)</span></td>
                 <td>
-                  <span class="m"><i>Par</i> = diag(1, 1, 0, 1)</span> &nbsp;|&nbsp; <span class="m"><i>Per</i>: diag(<i>d</i>, <i>d</i>, <i>d</i>, 0)</span> with <strong>1</strong> at row 4, col 3<br>
+                  <div class="mat-row">
+                    <span class="mat-item"><i>Par</i> =
+                      <span class="mat mat-sm">
+                        <span>1</span><span>0</span><span>0</span><span>0</span>
+                        <span>0</span><span>1</span><span>0</span><span>0</span>
+                        <span>0</span><span>0</span><span class="hi">0</span><span>0</span>
+                        <span>0</span><span>0</span><span>0</span><span>1</span>
+                      </span>
+                    </span>
+                    <span class="mat-item"><i>Per</i> =
+                      <span class="mat mat-sm">
+                        <span class="hi"><i>d</i></span><span>0</span><span>0</span><span>0</span>
+                        <span>0</span><span class="hi"><i>d</i></span><span>0</span><span>0</span>
+                        <span>0</span><span>0</span><span class="hi"><i>d</i></span><span>0</span>
+                        <span>0</span><span>0</span><span class="hi">1</span><span>0</span>
+                      </span>
+                    </span>
+                  </div>
                   <span class="m"><i>VT</i> = <i>V</i><sub>2</sub> · <i>Par</i> · <i>CL</i> · <i>N</i><sub>par</sub></span> &nbsp;|&nbsp; <span class="m"><i>VT</i> = <i>V</i><sub>2</sub> · <i>Per</i> · <i>CL</i> · <i>N</i><sub>per</sub></span><br>
                   Calls: <code>perspective(a, aw, zf, zb)</code>, <code>orthographic(...)</code>, <code>lookat(xc,yc,zc, xp,yp,zp)</code>
                 </td>

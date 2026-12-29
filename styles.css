@@ -1408,6 +1408,32 @@ input[type="range"] {
   grid-template-columns: repeat(3, auto);
 }
 
+.mat.mat-sm {
+  gap: 3px 9px;
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  border-radius: 7px;
+  border-left-width: 1.6px;
+  border-right-width: 1.6px;
+}
+
+.mat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 6px 0;
+}
+
+.mat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+  color: var(--text-bright);
+  font-size: 0.9rem;
+}
+
 .mat .hi {
   color: var(--amber);
   font-weight: 800;
